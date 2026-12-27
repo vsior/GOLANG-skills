@@ -1,6 +1,8 @@
 ---
 name: go-rest-api
 description: Use when building, testing or operating Go REST and JSON APIs with net/http, including CRUD, validation, nested resource access, stale aggregates after deletion, persistence, pagination, concurrent writes, graceful shutdown and API metrics.
+metadata:
+  version: "1.1.0"
 ---
 
 # REST API на Go

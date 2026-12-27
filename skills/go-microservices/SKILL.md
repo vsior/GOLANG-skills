@@ -1,6 +1,8 @@
 ---
 name: go-microservices
 description: Use when building or deploying Go microservices with net/http, splitting a service, implementing gateway authentication, session rotation, caching or cross-service transfers, or diagnosing duplicate writes, lost replies, stalled outboxes and sagas.
+metadata:
+  version: "1.1.0"
 ---
 
 # Разработка микросервисов на Go

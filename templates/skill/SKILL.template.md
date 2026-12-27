@@ -1,6 +1,8 @@
 ---
 name: go-<topic>
 description: Use when <specific Go task or observable symptom>.
+metadata:
+  version: "<MAJOR.MINOR.PATCH>"
 ---
 
 # <Название задачи>
