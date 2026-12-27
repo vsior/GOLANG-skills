@@ -6,7 +6,7 @@ case "$*" in
 esac
 export GOWORK=off
 cd "$(dirname "$0")/../assets"
-for module in catalog orders; do
+for module in catalog orders results; do
     (
         cd "$module"
         unformatted=$(gofmt -l .)
