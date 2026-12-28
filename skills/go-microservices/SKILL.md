@@ -2,7 +2,7 @@
 name: go-microservices
 description: Use when building or deploying Go microservices with net/http, splitting a service, implementing gateway authentication, session rotation, caching or cross-service transfers, or diagnosing duplicate writes, lost replies, stalled outboxes and sagas.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Разработка микросервисов на Go
@@ -10,6 +10,8 @@ metadata:
 Реализуй все межсервисные вызовы, включая доставку событий, только через стандартный `net/http`. На сервере используй `http.Server`, `http.ServeMux` и `http.Handler`, на клиенте переиспользуй `http.Client`. Для JSON используй `encoding/json`, для тестов `net/http/httptest`. Не добавляй сторонние HTTP-зависимости.
 
 Проследи одну операцию от инициатора до сервиса, который меняет данные. Покажи, как узнать её итог, если ответ потерян. Если запрошен только дизайн, опиши участников, контракт, переходы состояний и проверки без правок проекта.
+
+Актуальную документацию пакетов и библиотек проверяй через Context7 по MCP. Если MCP-инструменты Context7 недоступны, можно выполнить запрос через `curl` к https://context7.com, но сначала уточни у пользователя и покажи полную ссылку, куда уйдёт запрос.
 
 ## Когда применять
 

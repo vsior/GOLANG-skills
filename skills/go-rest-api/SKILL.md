@@ -2,7 +2,7 @@
 name: go-rest-api
 description: Use when building, testing or operating Go REST and JSON APIs with net/http, including CRUD, validation, nested resource access, stale aggregates after deletion, persistence, pagination, concurrent writes, graceful shutdown and API metrics.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # REST API на Go
@@ -10,6 +10,8 @@ metadata:
 Используй только стандартный `net/http` для HTTP-сервера, маршрутизации, обработчиков и клиентских вызовов. Не добавляй сторонние HTTP-зависимости. Общие проверки оформляй как `func(http.Handler) http.Handler`, JSON обрабатывай через `encoding/json`, тесты пиши с `net/http/httptest`.
 
 Реализуй запрошенную операцию от маршрута до наблюдаемого результата. Проверяй не только ответ, но и то, какие данные изменились. Если пользователь просит только проектирование, дай контракт и сценарии проверки без изменений кода.
+
+Актуальную документацию пакетов и библиотек проверяй через Context7 по MCP. Если MCP-инструменты Context7 недоступны, можно выполнить запрос через `curl` к https://context7.com, но сначала уточни у пользователя и покажи полную ссылку, куда уйдёт запрос.
 
 ## Когда применять
 
