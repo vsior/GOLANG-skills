@@ -2,7 +2,7 @@
 name: go-rest-api
 description: Use when building, testing or operating one Go REST or JSON API with net/http, separating handlers, services and repositories, or handling CRUD, validation, nested resources, stale aggregates after deletion, persistence, pagination, concurrent writes, optimistic versioning and event snapshots within a service, multi-tenant isolation, file uploads and streaming downloads, graceful shutdown and API metrics.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # REST API на Go
@@ -11,7 +11,7 @@ metadata:
 
 Реализуй запрошенную операцию от маршрута до наблюдаемого результата. Проверяй не только ответ, но и то, какие данные изменились. Если пользователь просит только проектирование, дай контракт и сценарии проверки без изменений кода.
 
-Актуальную документацию пакетов и библиотек проверяй через Context7 по MCP. Если MCP-инструменты Context7 недоступны, можно выполнить запрос через `curl` к https://context7.com, но сначала уточни у пользователя и покажи полную ссылку, куда уйдёт запрос.
+Актуальную документацию пакетов и библиотек проверяй по официальным источникам: [pkg.go.dev](https://pkg.go.dev/), [примечаниям к выпускам Go](https://go.dev/doc/devel/release) и документации самой библиотеки. Учитывай версию Go и зависимости из `go.mod` и, при наличии, `go.work`.
 
 ## Когда применять
 

@@ -2,7 +2,7 @@
 name: go-microservices
 description: Use when splitting or operating multiple Go services with net/http, defining service boundaries, gateway and sessions, caching, cross-service transfers, using an existing event broker, outbox and sagas, optimistic event versions, multi-tenant context across services, or diagnosing duplicate writes, lost replies, delayed or reordered events and stalled rollouts.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Разработка микросервисов на Go
@@ -11,7 +11,7 @@ metadata:
 
 Проследи одну операцию от инициатора до сервиса, который меняет данные. Покажи, как узнать её итог, если ответ потерян. Если запрошен только дизайн, опиши участников, контракт, переходы состояний и проверки без правок проекта.
 
-Актуальную документацию пакетов и библиотек проверяй через Context7 по MCP. Если MCP-инструменты Context7 недоступны, можно выполнить запрос через `curl` к https://context7.com, но сначала уточни у пользователя и покажи полную ссылку, куда уйдёт запрос.
+Актуальную документацию пакетов и библиотек проверяй по официальным источникам: [pkg.go.dev](https://pkg.go.dev/), [примечаниям к выпускам Go](https://go.dev/doc/devel/release) и документации самой библиотеки. Учитывай версию Go и зависимости из `go.mod` и, при наличии, `go.work`.
 
 ## Когда применять
 
