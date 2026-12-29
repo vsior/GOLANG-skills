@@ -103,10 +103,28 @@ func fail(w http.ResponseWriter, status int, code string) {
 	reply(w, status, map[string]string{"code": code})
 }
 
+func validResponse(value any) bool {
+	switch v := value.(type) {
+	case map[string]int:
+		return v != nil
+	case map[string]string:
+		return v != nil
+	default:
+		return false
+	}
+}
+
 func reply(w http.ResponseWriter, status int, value any) {
+	if !validResponse(value) {
+		log.Printf("unexpected response type %T", value)
+		w.Header().Del("Location")
+		status = http.StatusInternalServerError
+		value = map[string]string{"code": "internal"}
+	}
 	data, err := json.Marshal(value)
 	if err != nil {
 		log.Print(err)
+		w.Header().Del("Location")
 		status = http.StatusInternalServerError
 		data = []byte(`{"code":"internal"}`)
 	}

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
-case "$*" in
-    ''|-race) ;;
+case "$#:$*" in
+    0:|1:-race) ;;
     *) printf '%s\n' 'usage: sh validate-examples.sh [-race]' >&2; exit 2 ;;
 esac
 export GOWORK=off

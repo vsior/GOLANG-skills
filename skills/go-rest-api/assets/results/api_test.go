@@ -186,6 +186,20 @@ func TestSummary(t *testing.T) {
 	}
 }
 
+func TestReplyRejectsUnexpectedType(t *testing.T) {
+	w := httptest.NewRecorder()
+	w.Header().Set("Location", "/runners/7/results/1")
+	var unexpected *result
+	reply(w, http.StatusOK, unexpected)
+	if w.Code != http.StatusInternalServerError || w.Header().Get("Location") != "" {
+		t.Fatalf("got %d with Location %q", w.Code, w.Header().Get("Location"))
+	}
+	var body map[string]string
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body["code"] != "internal" {
+		t.Fatalf("body %q: %v", w.Body, err)
+	}
+}
+
 func TestConcurrentCreate(t *testing.T) {
 	h := newHistory()
 	var wg sync.WaitGroup

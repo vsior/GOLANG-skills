@@ -65,6 +65,19 @@ func TestLifecycle(t *testing.T) {
 	call("GET", "", 404)
 }
 
+func TestReplyRejectsUnexpectedType(t *testing.T) {
+	w := httptest.NewRecorder()
+	w.Header().Set("Location", "/items/7")
+	reply(w, http.StatusOK, struct{ Stock int }{Stock: 1})
+	if w.Code != http.StatusInternalServerError || w.Header().Get("Location") != "" {
+		t.Fatalf("got %d with Location %q", w.Code, w.Header().Get("Location"))
+	}
+	var body map[string]string
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body["code"] != "internal" {
+		t.Fatalf("body %q: %v", w.Body, err)
+	}
+}
+
 func TestConcurrentPut(t *testing.T) {
 	h := NewHandler()
 	results := make(chan int, 16)
